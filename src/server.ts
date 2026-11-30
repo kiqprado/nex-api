@@ -2,7 +2,7 @@ import  "dotenv/config"
 import { BuildApp } from "./app.js"
 
 const app = await BuildApp()
-const port = 3333
+const port = Number(process.env.PORT) || 3333
 
 try {
   await app.listen({
