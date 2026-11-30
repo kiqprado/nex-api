@@ -8,10 +8,20 @@ import { fromZonedTime, toZonedTime } from 'date-fns-tz'
 const TIME_ZONE = 'America/Sao_Paulo'
 
 export async function CreateActivity(userId: string, input: CreateActivityInput) {
+  const sports = await prisma.sport.findMany({
+    select: {
+      id: true,
+      name: true,
+      slug: true
+    }
+  })
+
+  console.log( "SPORTS", sports)
+
   const sport = await prisma.sport.findUnique({
     where: {
       slug: input.category
-    }
+    },
   })
 
   if(!sport) {
