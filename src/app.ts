@@ -7,7 +7,7 @@ import { ActivityRoutes } from './modules/activities/activity.routes.js'
 import { AuthRoutes } from './modules/auth/auth.routes.js'
 
 export async function BuildApp() {
-  const app = Fastify()
+  const app = Fastify({ logger: true})
 
   const jwtSecret = process.env.JWT_SECRET
   const clientUrl = process.env.CLIENT_URL
