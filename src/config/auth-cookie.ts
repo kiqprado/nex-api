@@ -9,12 +9,8 @@ export const AUTH_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
 
 export const AUTH_COOKIE_OPTIONS: CookieSerializeOptions = {
   httpOnly: true,
-
   secure: isProduction,
-
-  sameSite: isProduction ? "none" : "lax",
-
+  sameSite: "lax",
   path: "/",
-
   maxAge: AUTH_COOKIE_MAX_AGE
 }
